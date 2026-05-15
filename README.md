@@ -4,7 +4,8 @@
 
 ## 如何打开
 
-直接用浏览器打开 `index.html` 即可，不需要安装依赖或启动后端。
+点击以下链接即可在浏览器中打开：
+https://598779502w-molly.github.io/my-sleep-vibe-coding/
 
 ## 本次优化
 
