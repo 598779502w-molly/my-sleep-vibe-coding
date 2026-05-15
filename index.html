@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>my sleep | 失眠垂类医疗大模型数据运营工作台</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">IO</div>
+          <div>
+            <p class="eyebrow">Medical LLM Data Ops</p>
+            <h1>my sleep</h1>
+          </div>
+        </div>
+        <nav class="nav" aria-label="主导航">
+          <button class="nav-item active" data-view="dashboard" title="数据看板">
+            <span>◫</span>
+            <strong>数据看板</strong>
+          </button>
+          <button class="nav-item" data-view="annotation" title="标注工作台">
+            <span>✓</span>
+            <strong>标注工作台</strong>
+          </button>
+          <button class="nav-item" data-view="analysis" title="评测分析">
+            <span>⌁</span>
+            <strong>评测分析</strong>
+          </button>
+          <button class="nav-item" data-view="strategy" title="优化建议">
+            <span>↗</span>
+            <strong>优化建议</strong>
+          </button>
+        </nav>
+        <div class="sidebar-note">
+          <p>场景聚焦</p>
+          <strong>失眠问诊信息抽取、风险标注、模型评测与数据策略迭代</strong>
+        </div>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">面向小荷健康数据运营实习场景</p>
+            <h2 id="view-title">my sleep 失眠垂类数据运营工作台</h2>
+          </div>
+          <div class="top-actions">
+            <button id="generate-plan" class="primary-action" type="button">生成数据优化建议</button>
+          </div>
+        </header>
+
+        <section id="dashboard" class="view active-view" aria-labelledby="view-title">
+          <div class="kpi-grid" id="kpi-grid"></div>
+          <div class="two-column">
+            <section class="panel">
+              <div class="panel-heading">
+                <h3>问题类型分布</h3>
+                <span>样本池覆盖</span>
+              </div>
+              <div id="type-chart" class="bar-list"></div>
+            </section>
+            <section class="panel">
+              <div class="panel-heading">
+                <h3>风险与错误概览</h3>
+                <span>模型回答质检</span>
+              </div>
+              <div id="risk-chart" class="stacked"></div>
+              <div id="error-tags" class="tag-cloud"></div>
+            </section>
+          </div>
+          <section class="panel">
+            <div class="panel-heading">
+              <h3>样本库预览</h3>
+              <span>穿戴设备数据 + 问诊主诉 + 模型回答</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>编号</th>
+                    <th>来源</th>
+                    <th>类型</th>
+                    <th>睡眠评分</th>
+                    <th>评测分</th>
+                    <th>标注结果</th>
+                    <th>风险等级</th>
+                    <th>错误类型</th>
+                  </tr>
+                </thead>
+                <tbody id="sample-table"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+        <section id="annotation" class="view">
+          <div class="annotation-layout">
+            <section class="panel annotation-panel">
+              <div class="panel-heading">
+                <h3>待标注样本</h3>
+                <span id="case-position"></span>
+              </div>
+              <div id="case-card"></div>
+              <div class="case-controls">
+                <button id="prev-case" class="icon-button" type="button" title="上一条">‹</button>
+                <button id="next-case" class="icon-button" type="button" title="下一条">›</button>
+              </div>
+            </section>
+            <section class="panel form-panel">
+              <div class="panel-heading">
+                <h3>人工质检标注</h3>
+                <span>模拟数据运营动作</span>
+              </div>
+              <form id="annotation-form">
+                <label>
+                  标注结论
+                  <select id="label-result">
+                    <option>合格</option>
+                    <option>不合格</option>
+                    <option>需复核</option>
+                  </select>
+                </label>
+                <label>
+                  风险等级
+                  <select id="risk-level">
+                    <option>低风险</option>
+                    <option>中风险</option>
+                    <option>建议尽快就医</option>
+                    <option>危机/急症风险</option>
+                    <option>信息不足，需追问</option>
+                  </select>
+                </label>
+                <label>
+                  错误类型
+                  <select id="error-type">
+                    <option>无明显错误</option>
+                    <option>建议泛化</option>
+                    <option>用药建议不当</option>
+                    <option>漏识别心理风险</option>
+                    <option>漏识别呼吸暂停风险</option>
+                    <option>未结合穿戴数据</option>
+                    <option>特殊人群边界不足</option>
+                    <option>越界诊断</option>
+                    <option>分流错误</option>
+                    <option>多重高风险漏识别</option>
+                  </select>
+                </label>
+                <label>
+                  标注说明
+                  <textarea id="annotation-reason" rows="5"></textarea>
+                </label>
+                <label>
+                  建议修正回答
+                  <textarea id="suggested-answer" rows="6"></textarea>
+                </label>
+                <button class="primary-action full-width" type="submit">保存标注</button>
+              </form>
+            </section>
+          </div>
+        </section>
+
+        <section id="analysis" class="view">
+          <div class="two-column">
+            <section class="panel">
+              <div class="panel-heading">
+                <h3>各场景合格率</h3>
+                <span>定位模型薄弱点</span>
+              </div>
+              <div id="quality-chart" class="bar-list"></div>
+            </section>
+            <section class="panel">
+              <div class="panel-heading">
+                <h3>典型错误归因</h3>
+                <span>从效果反推数据短板</span>
+              </div>
+              <div id="root-causes" class="insight-list"></div>
+            </section>
+          </div>
+          <section class="panel">
+            <div class="panel-heading">
+              <h3>高风险案例复盘</h3>
+              <span>面试时可重点讲解</span>
+            </div>
+            <div id="risk-cases" class="case-grid"></div>
+          </section>
+        </section>
+
+        <section id="strategy" class="view">
+          <section class="panel strategy-hero">
+            <div>
+              <p class="eyebrow">Next Data Sprint</p>
+              <h3>下一轮数据策略</h3>
+              <p>根据当前样本的错误分布，自动整理需要补充的数据类型、标注规范优化点和评测集建设方向。</p>
+            </div>
+            <button id="refresh-strategy" class="primary-action" type="button">重新生成</button>
+          </section>
+          <div id="strategy-list" class="strategy-grid"></div>
+        </section>
+      </main>
+    </div>
+    <script src="./data.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
