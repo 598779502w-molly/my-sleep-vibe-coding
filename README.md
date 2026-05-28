@@ -19,8 +19,8 @@
 - 预留 Qwen / DeepSeek 模型切换位置，后续导入对应回答和评分后可扩展
 
 ## 打开方式
-
-直接用浏览器打开 `index.html` 即可。若浏览器限制本地脚本，也可以在该目录启动任意静态服务器后访问。
+点击以下链接即可打开
+https://598779502w-molly.github.io/my-sleep-vibe-coding/
 
 示例：
 
